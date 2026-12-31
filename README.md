@@ -1,8 +1,12 @@
-# Negotiated Connections
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="Negotiated Connections icon">
+</p>
 
-A minimal, zero-dependency macOS menu bar utility that lists connected external drives and their negotiated physical connection type (`PCI-Express`, `Thunderbolt`, `USB4`, `USB`, `Secure Digital`, `SATA`, etc.).
+<h1 align="center">Negotiated Connections</h1>
 
-Nothing else.
+<p align="center">
+  A minimal, zero-dependency macOS menu bar utility that lists connected external drives and their negotiated physical connection type (<code>PCI-Express</code>, <code>Thunderbolt</code>, <code>USB4</code>, <code>USB</code>, <code>Secure Digital</code>, <code>SATA</code>, etc.). Nothing else.
+</p>
 
 ## Features
 
@@ -26,6 +30,12 @@ chmod +x build.sh
 ```
 
 This generates `build/Negotiated Connections.app` with an ad-hoc signature.
+
+To regenerate `Resources/AppIcon.icns` from the `externaldrive` SF Symbol:
+
+```bash
+swift Scripts/generate_icon.swift Resources/AppIcon.icns
+```
 
 ## Install
 
