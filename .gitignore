@@ -1,4 +1,5 @@
 build/
+release/
 *.app
 .DS_Store
 .build/

@@ -3,4 +3,5 @@
 "no_external_drives" = "No hay unidades externas conectadas";
 "unknown_drive" = "Unidad externa";
 "connection_separator" = " — ";
+"about_app" = "Acerca de…";
 "quit_app" = "Salir";

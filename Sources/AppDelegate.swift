@@ -47,6 +47,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(NSMenuItem.separator())
 
+        let aboutItem = NSMenuItem(
+            title: NSLocalizedString("about_app", comment: "About menu item"),
+            action: #selector(showAbout),
+            keyEquivalent: ""
+        )
+        aboutItem.target = self
+        menu.addItem(aboutItem)
+
         let quitItem = NSMenuItem(
             title: NSLocalizedString("quit_app", comment: "Quit menu item"),
             action: #selector(NSApplication.terminate(_:)),
@@ -54,6 +62,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         )
         quitItem.target = NSApp
         menu.addItem(quitItem)
+    }
+
+    @objc private func showAbout() {
+        NSApp.activate(ignoringOtherApps: true)
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.1.0"
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+        let options: [NSApplication.AboutPanelOptionKey: Any] = [
+            .applicationName: NSLocalizedString("app_name", comment: "App name"),
+            .applicationVersion: version,
+            .version: build,
+            .credits: NSAttributedString(
+                string: "© 2026 Luis Mercado",
+                attributes: [
+                    .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                    .foregroundColor: NSColor.secondaryLabelColor
+                ]
+            )
+        ]
+        NSApp.orderFrontStandardAboutPanel(options: options)
     }
 
     private func formattedTitle(for drive: ExternalDrive) -> NSAttributedString {
