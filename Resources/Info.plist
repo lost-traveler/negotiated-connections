@@ -8,6 +8,8 @@
     <string>Negotiated Connections</string>
     <key>CFBundleExecutable</key>
     <string>NegotiatedConnections</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.losttraveler.negotiated-connections</string>
     <key>CFBundleInfoDictionaryVersion</key>

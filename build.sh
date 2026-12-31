@@ -21,6 +21,7 @@ swiftc -O \
     -o "${MACOS_DIR}/${EXECUTABLE_NAME}"
 
 cp Resources/Info.plist "${CONTENTS_DIR}/Info.plist"
+cp Resources/AppIcon.icns "${RESOURCES_DIR}/AppIcon.icns"
 cp -R Resources/en.lproj "${RESOURCES_DIR}/"
 cp -R Resources/es.lproj "${RESOURCES_DIR}/"
 
