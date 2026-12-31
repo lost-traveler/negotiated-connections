@@ -47,16 +47,32 @@ enum DriveMonitor {
             let location = (protocolDict["Physical Interconnect Location"] as? String) ?? ""
             let interconnect = (protocolDict["Physical Interconnect"] as? String) ?? ""
 
-            guard location.caseInsensitiveCompare("External") == .orderedSame else {
-                continue
-            }
-
             guard !interconnect.isEmpty,
                   !excludedInterconnects.contains(where: { $0.caseInsensitiveCompare(interconnect) == .orderedSame }) else {
                 continue
             }
 
             if isVirtualDiskImage(service: service) {
+                continue
+            }
+
+            let mediaInfo = inspectWholeMedia(under: service)
+            let isExternal = location.caseInsensitiveCompare("External") == .orderedSame
+            let isSecureDigital = interconnect.caseInsensitiveCompare("Secure Digital") == .orderedSame
+            let isRemovable = mediaInfo?.isRemovable == true
+
+            // Include all external drives and any removable/SD media inserted in built-in readers
+            // (macOS reports the built-in SDXC slot as Location = "Internal").
+            guard isExternal || isRemovable || isSecureDigital else {
+                continue
+            }
+
+            // Skip empty card readers / slots (built-in SDXC or USB hubs with no card inserted).
+            if let mediaInfo = mediaInfo {
+                if mediaInfo.sizeBytes == 0 && (isRemovable || isSecureDigital) {
+                    continue
+                }
+            } else if isRemovable || isSecureDigital || !isExternal {
                 continue
             }
 
@@ -73,7 +89,7 @@ enum DriveMonitor {
                 displayName = mountedNames.sorted().joined(separator: ", ")
             } else if let hardwareName = extractHardwareName(from: service) {
                 displayName = hardwareName
-            } else if let bsdName = findRootBSDName(under: service) {
+            } else if let bsdName = mediaInfo?.bsdName {
                 displayName = bsdName
             } else {
                 displayName = NSLocalizedString("unknown_drive", comment: "Fallback name for an unnamed external drive")
@@ -170,7 +186,7 @@ enum DriveMonitor {
     private static func mapMountedVolumesToBlockDevices(session: DASession) -> [UInt64: [String]] {
         var result: [UInt64: [String]] = [:]
 
-        let keys: [URLResourceKey] = [.volumeNameKey, .volumeIsInternalKey, .volumeIsBrowsableKey]
+        let keys: [URLResourceKey] = [.volumeNameKey, .volumeIsBrowsableKey]
         guard let urls = FileManager.default.mountedVolumeURLs(
             includingResourceValuesForKeys: keys,
             options: [.skipHiddenVolumes]
@@ -180,7 +196,6 @@ enum DriveMonitor {
 
         for url in urls {
             guard let values = try? url.resourceValues(forKeys: Set(keys)),
-                  values.volumeIsInternal != true,
                   let volumeName = values.volumeName,
                   !volumeName.isEmpty else {
                 continue
@@ -258,7 +273,13 @@ enum DriveMonitor {
         return combined.isEmpty ? nil : combined
     }
 
-    private static func findRootBSDName(under service: io_registry_entry_t) -> String? {
+    private struct WholeMediaInfo {
+        let bsdName: String?
+        let isRemovable: Bool
+        let sizeBytes: UInt64
+    }
+
+    private static func inspectWholeMedia(under service: io_registry_entry_t) -> WholeMediaInfo? {
         var iterator: io_iterator_t = 0
         guard IORegistryEntryCreateIterator(
             service,
@@ -279,9 +300,12 @@ enum DriveMonitor {
 
             if IOObjectConformsTo(child, "IOMedia") != 0,
                let whole = copyProperty(for: child, key: "Whole") as? Bool,
-               whole,
-               let bsdName = copyProperty(for: child, key: "BSD Name") as? String {
-                return bsdName
+               whole {
+                let bsdName = copyProperty(for: child, key: "BSD Name") as? String
+                let isRemovable = (copyProperty(for: child, key: "Removable") as? Bool) ?? false
+                let sizeNumber = copyProperty(for: child, key: "Size") as? NSNumber
+                let sizeBytes = sizeNumber?.uint64Value ?? 0
+                return WholeMediaInfo(bsdName: bsdName, isRemovable: isRemovable, sizeBytes: sizeBytes)
             }
         }
 
