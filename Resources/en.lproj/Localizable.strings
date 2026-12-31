@@ -1,0 +1,6 @@
+"app_name" = "Negotiated Connections";
+"menu_tooltip" = "Negotiated Connections";
+"no_external_drives" = "No external drives connected";
+"unknown_drive" = "External Drive";
+"connection_separator" = " — ";
+"quit_app" = "Quit";

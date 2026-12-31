@@ -1,0 +1,6 @@
+"app_name" = "Negotiated Connections";
+"menu_tooltip" = "Negotiated Connections";
+"no_external_drives" = "No hay unidades externas conectadas";
+"unknown_drive" = "Unidad externa";
+"connection_separator" = " — ";
+"quit_app" = "Salir";
