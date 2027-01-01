@@ -2,6 +2,11 @@
 
 All notable changes to **Negotiated Connections** are documented in this file.
 
+## [0.1.2] - 2026-12-31
+
+### Added
+- **Launch at Login toggle:** Added a localized **Launch at Login** / **Abrir al iniciar sesión** option in the menu using macOS's native `SMAppService.mainApp` API (no helper bundle or LaunchAgent plist required).
+
 ## [0.1.1] - 2026-12-31
 
 ### Fixed

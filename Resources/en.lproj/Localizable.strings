@@ -3,5 +3,7 @@
 "no_external_drives" = "No external drives connected";
 "unknown_drive" = "External Drive";
 "connection_separator" = " — ";
+"launch_at_login" = "Launch at Login";
+"launch_at_login_error" = "Could not update Launch at Login setting.";
 "about_app" = "About…";
 "quit_app" = "Quit";

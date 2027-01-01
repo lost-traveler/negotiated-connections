@@ -3,5 +3,7 @@
 "no_external_drives" = "No hay unidades externas conectadas";
 "unknown_drive" = "Unidad externa";
 "connection_separator" = " — ";
+"launch_at_login" = "Abrir al iniciar sesión";
+"launch_at_login_error" = "No se pudo actualizar la opción de inicio al arrancar.";
 "about_app" = "Acerca de…";
 "quit_app" = "Salir";

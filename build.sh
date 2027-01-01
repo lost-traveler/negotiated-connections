@@ -16,6 +16,7 @@ swiftc -O \
     -framework AppKit \
     -framework IOKit \
     -framework DiskArbitration \
+    -framework ServiceManagement \
     -framework Foundation \
     Sources/*.swift \
     -o "${MACOS_DIR}/${EXECUTABLE_NAME}"
